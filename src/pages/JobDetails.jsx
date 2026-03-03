@@ -1,5 +1,5 @@
 
-import { useParams, Link } from "react-router";
+import { useParams, Link, useNavigate } from "react-router";
 import { useJobs } from "../context/JobContext";
 import { 
   ArrowLeft, 
@@ -18,8 +18,8 @@ import {
 
 const JobDetails = () => {
   const { id } = useParams();
-
-  const { jobs } = useJobs();
+  const navigate = useNavigate();
+  const { jobs, deleteJob } = useJobs();
 
   const job = jobs.find((j) => j.id === id);
 
@@ -49,6 +49,13 @@ const JobDetails = () => {
   };
 
   const statusColor = statusColors[job.status] || statusColors.Applied;
+
+  const handleDelete = () => {
+    if (window.confirm(`Delete application for ${job.company}?`)) {
+      deleteJob(job.id);
+      navigate('/');
+    }
+  };
 
   return (
     <section className="min-h-screen py-20 px-6">
@@ -216,7 +223,25 @@ const JobDetails = () => {
             </div>
           )}
 
-      
+          {/* Action Buttons */}
+          <div className="flex items-center gap-3 flex-wrap pt-2">
+            <Link
+              to={`/edit-job/${job.id}`}
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white transition-all hover:opacity-85"
+              style={{ background: 'linear-gradient(135deg, hsl(187,100%,40%), hsl(270,100%,50%))' }}
+            >
+              <Edit className="w-4 h-4" />
+              Edit Job
+            </Link>
+            <button
+              onClick={handleDelete}
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-red-400 border border-red-400/25 hover:border-red-400/50 hover:bg-red-400/8 transition-all"
+            >
+              <Trash2 className="w-4 h-4" />
+              Delete
+            </button>
+          </div>
+
         </div>
       </div>
     </section>
