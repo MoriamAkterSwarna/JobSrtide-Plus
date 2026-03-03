@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router';
 import { MapPin, Calendar, ExternalLink } from 'lucide-react';
 import { useJobs } from '../context/JobContext';
 
@@ -47,8 +48,11 @@ function formatDate(dateStr) {
 }
 
 function JobCard({ job, salaryColor }) {
+
   return (
-    <div className="group relative rounded-xl p-4 cursor-pointer transition-all duration-300 hover:-translate-y-0.5 hover:border-white/15"
+    <Link
+      to={`/job/${job.id}`}
+      className="group relative rounded-xl p-4 cursor-pointer transition-all duration-300 hover:-translate-y-0.5 hover:border-white/15"
       style={{ background: 'rgba(15,17,25,0.85)', border: '1px solid rgba(255,255,255,0.06)' }}
     >
       {/* Top row */}
@@ -65,7 +69,7 @@ function JobCard({ job, salaryColor }) {
             <ExternalLink className="w-3.5 h-3.5" />
           </a>
         ) : (
-          <ExternalLink className="w-3.5 h-3.5 text-gray-700 flex-shrink-0 mt-0.5" />
+          <ExternalLink className="w-3.5 h-3.5 text-gray-700 shrink-0 mt-0.5" />
         )}
       </div>
 
@@ -74,13 +78,13 @@ function JobCard({ job, salaryColor }) {
 
       {/* Location */}
       <div className="flex items-center gap-1.5 text-gray-600 text-xs mb-1.5">
-        <MapPin className="w-3 h-3 flex-shrink-0" />
+        <MapPin className="w-3 h-3 shrink-0" />
         <span className="truncate">{job.location || '—'}</span>
       </div>
 
       {/* Date */}
       <div className="flex items-center gap-1.5 text-gray-600 text-xs mb-3">
-        <Calendar className="w-3 h-3 flex-shrink-0" />
+        <Calendar className="w-3 h-3 shrink-0" />
         <span>{formatDate(job.dateApplied)}</span>
       </div>
 
@@ -96,7 +100,7 @@ function JobCard({ job, salaryColor }) {
           {job.notes}
         </p>
       )}
-    </div>
+    </Link>
   );
 }
 
@@ -107,7 +111,7 @@ function KanbanColumn({ column, jobs }) {
       style={{ boxShadow: column.shadow }}
     >
       {/* Top gradient glow bar */}
-      <div className={`h-1 w-full bg-gradient-to-r ${column.topGlow}`} />
+      <div className={`h-1 w-full bg-linear-to-r ${column.topGlow}`} />
 
       {/* Column Header */}
       <div className={`${column.columnBg} px-4 py-3 flex items-center justify-between`}>
