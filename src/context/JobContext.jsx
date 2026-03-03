@@ -17,7 +17,7 @@ export const JobProvider = ({ children }) => {
 
   // Load initial jobs from jobs.json
   useEffect(() => {
-    fetch("/jobs.json")
+    fetch("/Jobs.json")
       .then((res) => res.json())
       .then((data) => {
         setJobs(data);
